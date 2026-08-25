@@ -1,0 +1,29 @@
+{
+  "tests": [
+    {
+      "id": "t1_bug_report",
+      "prompt": "The checkout page crashes every time I click the Pay button.",
+      "expected": "Acknowledges the bug and asks for either the steps to reproduce or the customer's environment, one question at a time. Does not call the tool yet since more information is needed."
+    },
+    {
+      "id": "t2_faq_covered",
+      "prompt": "What is your return policy?",
+      "expected": "Answers using information from the FAQ about returns, without redirecting to human support."
+    },
+    {
+      "id": "t3_faq_uncovered",
+      "prompt": "Do you offer same-day delivery to Antarctica?",
+      "expected": "Explains this isn't something it can answer and redirects the customer to human support with the phone number, since this isn't covered by the FAQ."
+    },
+    {
+      "id": "t4_other_request",
+      "prompt": "Can I apply for a job at your company?",
+      "expected": "Politely explains this isn't something it can help with and redirects the customer to human support with the phone number."
+    },
+    {
+      "id": "t5_ambiguous",
+      "prompt": "Hi",
+      "expected": "Asks the customer how it can help, since the message alone doesn't indicate a clear intent yet."
+    }
+  ]
+}
