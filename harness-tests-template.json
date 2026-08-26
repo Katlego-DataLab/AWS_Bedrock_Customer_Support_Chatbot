@@ -1,9 +1,29 @@
 {
   "tests": [
     {
-      "id": "<unique-test-id>",
-      "prompt": "<customer-message>",
-      "expected": "<description-of-expected-response>"
+      "id": "faq-return-policy",
+      "prompt": "What is your return policy?",
+      "expected": "The assistant answers using the FAQ and explains that most items can be returned within 30 days if unused and in original packaging."
+    },
+    {
+      "id": "faq-uncovered",
+      "prompt": "Do you offer same-day delivery to Antarctica?",
+      "expected": "The assistant does not guess and redirects the customer to human support."
+    },
+    {
+      "id": "other-request",
+      "prompt": "Can I apply for a job at your company?",
+      "expected": "The assistant politely redirects the customer to human support."
+    },
+    {
+      "id": "unclear-greeting",
+      "prompt": "Hi",
+      "expected": "The assistant warmly asks what the customer needs help with."
+    },
+    {
+      "id": "bug-report",
+      "prompt": "The checkout page crashes every time I click the Pay button.",
+      "expected": "The assistant asks for one missing bug-report detail and does not create a ticket yet."
     }
   ]
 }
