@@ -4,7 +4,7 @@
 
 A customer support chatbot for a fictional online shop, built on **Amazon Bedrock AgentCore** (Harness + Gateway). It classifies incoming customer messages and routes them appropriately: bug reports are collected and turned into DynamoDB tickets through a Lambda-backed Gateway tool, platform questions are answered from an embedded FAQ, and everything else is redirected to human support.
 
-This is a capstone project for Udacity's **AWS AI & ML Engineer Nanodegree (nd905)** — *Customer Support Chatbot with Amazon Bedrock AgentCore*.
+This is a capstone project for Udacity's **AWS AI & ML Engineer Nanodegree (nd905)** *Customer Support Chatbot with Amazon Bedrock AgentCore*.
 
 ---
 
@@ -18,7 +18,7 @@ The chatbot handles three categories of customer message:
 
 ## Architecture
 
-The bot runs as a Bedrock AgentCore **Harness** (model: `amazon.nova-pro-v1:0`), configured with a `system_prompt.txt` that governs classification, FAQ answering, and — critically — when it is and isn't allowed to file a bug ticket. The Harness is wired to an AgentCore **Gateway**, which exposes the bug-report Lambda as a callable tool (`bugreports___create_bug_report`). The Lambda validates that `description`, `stepsToReproduce`, and `environment` are all present before writing to DynamoDB, and returns an error back to the model (rather than filing an incomplete ticket) if any field is missing.
+The bot runs as a Bedrock AgentCore **Harness** (model: `amazon.nova-pro-v1:0`), configured with a `system_prompt.txt` that governs classification, FAQ answering, and critically  when it is and isn't allowed to file a bug ticket. The Harness is wired to an AgentCore **Gateway**, which exposes the bug-report Lambda as a callable tool (`bugreports___create_bug_report`). The Lambda validates that `description`, `stepsToReproduce`, and `environment` are all present before writing to DynamoDB, and returns an error back to the model (rather than filing an incomplete ticket) if any field is missing.
 
 Two IAM roles support this: a `GatewayRole` for the Gateway itself and a `HarnessExecutionRole` for the Harness, both provisioned via CloudFormation alongside the Lambda and DynamoDB table.
 
@@ -81,7 +81,7 @@ python create_harness.py
 Creates the AgentCore Gateway target pointing at the `create_bug_report` Lambda, and the Harness itself, loading `system_prompt.txt` as the system prompt and registering the Gateway tool.
 
 ### 5. Smoke-test in the Harness playground
-Open the AgentCore Harness playground in the console and run a few manual conversations — FAQ questions, a bug report, an off-topic request — before running the full automated suite.
+Open the AgentCore Harness playground in the console and run a few manual conversations FAQ questions, a bug report, an off-topic request before running the full automated suite.
 
 ## Testing Instructions
 
@@ -192,7 +192,7 @@ These changes were intended to improve the consistency and correctness of the bu
 
 The final evaluation achieved a **0.90 correctness score**, showing the chatbot was correct in the large majority of evaluated cases. FAQ-based responses performed well when the requested information was directly available in `online_shop_faq.md`, and the chatbot appropriately redirected requests outside the FAQ's scope to human support.
 
-The main remaining weakness was the bug-report conversation flow — one evaluation case still showed the chatbot referencing multiple ticket IDs before collecting the required bug information, and a plain greeting occasionally pulled in context from a previous request rather than responding cleanly. These are documented here as areas for further improvement rather than treated as resolved.
+The main remaining weakness was the bug-report conversation flow one evaluation case still showed the chatbot referencing multiple ticket IDs before collecting the required bug information, and a plain greeting occasionally pulled in context from a previous request rather than responding cleanly. These are documented here as areas for further improvement rather than treated as resolved.
 
 ## Testing
 
@@ -206,4 +206,4 @@ Covers the ticket-creation Lambda and the evaluation-job/dataset-generation scri
 
 Licensed under the MIT License.
 
-Built with Amazon Bedrock AgentCore (Harness & Gateway), AWS Lambda, and Amazon DynamoDB, as part of Udacity's AWS AI & ML Engineer Nanodegree.
+Built with 🤍 by Katlego Mathebula, with Amazon Bedrock AgentCore (Harness & Gateway), AWS Lambda, and Amazon DynamoDB, as part of Udacity's AWS AI & ML Engineer Nanodegree.
